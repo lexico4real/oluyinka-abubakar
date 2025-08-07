@@ -12,11 +12,11 @@ export default function Footer() {
   ];
 
   const resources = [
-    { href: "#", label: "Resume/CV" },
-    { href: "#", label: "Technical Blog" },
-    { href: "#", label: "Speaking" },
-    { href: "#", label: "Open Source" },
-    { href: "#contact", label: "Contact" },
+    { href: "/resume", label: "Resume/CV" },
+    { href: "/blog", label: "Technical Blog" },
+    { href: "/speaking", label: "Speaking" },
+    { href: "/open-source", label: "Open Source" },
+    { href: "/contact", label: "Contact" },
   ];
 
   const handleNavClick = (href: string) => {

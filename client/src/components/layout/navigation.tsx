@@ -1,21 +1,23 @@
 import { useState, useEffect } from "react";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useTheme } from "@/components/ui/theme-provider";
 import { Sun, Moon, Menu } from "lucide-react";
 
 const navItems = [
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#leadership", label: "Leadership" },
-  { href: "#skills", label: "Skills" },
-  { href: "#blog", label: "Blog" },
-  { href: "#contact", label: "Contact" },
+  { href: "/about", label: "About" },
+  { href: "/experience", label: "Experience" },
+  { href: "/projects", label: "Projects" },
+  { href: "/leadership", label: "Leadership" },
+  { href: "/skills", label: "Skills" },
+  { href: "/blog", label: "Blog" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Navigation() {
   const { theme, toggleTheme } = useTheme();
+  const [location] = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -27,13 +29,6 @@ export default function Navigation() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleNavClick = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
       isScrolled 
@@ -43,20 +38,26 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex-shrink-0">
-            <span className="text-xl font-bold gradient-text">Alex Chen</span>
+            <Link href="/">
+              <span className="text-xl font-bold gradient-text cursor-pointer">Alex Chen</span>
+            </Link>
           </div>
           
           {/* Desktop Navigation */}
           <div className="hidden md:block">
             <div className="ml-10 flex items-baseline space-x-8">
               {navItems.map((item) => (
-                <button
+                <Link
                   key={item.href}
-                  onClick={() => handleNavClick(item.href)}
-                  className="text-foreground hover:text-primary transition-colors duration-200"
+                  href={item.href}
+                  className={`transition-colors duration-200 ${
+                    location === item.href 
+                      ? "text-primary font-medium" 
+                      : "text-foreground hover:text-primary"
+                  }`}
                 >
                   {item.label}
-                </button>
+                </Link>
               ))}
             </div>
           </div>
@@ -86,13 +87,17 @@ export default function Navigation() {
               <SheetContent side="right" className="w-[300px] sm:w-[400px]">
                 <div className="flex flex-col space-y-4 mt-8">
                   {navItems.map((item) => (
-                    <button
+                    <Link
                       key={item.href}
-                      onClick={() => handleNavClick(item.href)}
-                      className="text-left text-lg text-foreground hover:text-primary transition-colors duration-200"
+                      href={item.href}
+                      className={`text-left text-lg transition-colors duration-200 ${
+                        location === item.href 
+                          ? "text-primary font-medium" 
+                          : "text-foreground hover:text-primary"
+                      }`}
                     >
                       {item.label}
-                    </button>
+                    </Link>
                   ))}
                 </div>
               </SheetContent>
