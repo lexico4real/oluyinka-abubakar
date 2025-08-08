@@ -27,38 +27,38 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-secondary text-secondary-foreground py-12">
+    <footer className="bg-gray-50 dark:bg-secondary text-gray-900 dark:text-secondary-foreground py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <h3 className="text-xl font-bold gradient-text mb-4">Alex Chen</h3>
-            <p className="text-muted-foreground mb-4">
+            <p className="text-gray-600 dark:text-muted-foreground mb-4">
               Lead Software Engineer passionate about building scalable systems and leading high-performing teams.
             </p>
             <div className="flex space-x-4">
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground">
+              <Button variant="ghost" size="icon" className="text-gray-600 dark:text-muted-foreground hover:text-gray-900 dark:hover:text-foreground">
                 <Linkedin className="h-5 w-5" />
               </Button>
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground">
+              <Button variant="ghost" size="icon" className="text-gray-600 dark:text-muted-foreground hover:text-gray-900 dark:hover:text-foreground">
                 <Github className="h-5 w-5" />
               </Button>
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground">
+              <Button variant="ghost" size="icon" className="text-gray-600 dark:text-muted-foreground hover:text-gray-900 dark:hover:text-foreground">
                 <Twitter className="h-5 w-5" />
               </Button>
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground">
+              <Button variant="ghost" size="icon" className="text-gray-600 dark:text-muted-foreground hover:text-gray-900 dark:hover:text-foreground">
                 <Mail className="h-5 w-5" />
               </Button>
             </div>
           </div>
           
           <div>
-            <h4 className="font-semibold mb-4">Quick Links</h4>
+            <h4 className="font-semibold mb-4 text-gray-900 dark:text-foreground">Quick Links</h4>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <button
                     onClick={() => handleNavClick(link.href)}
-                    className="text-muted-foreground hover:text-foreground transition-colors duration-200"
+                    className="text-gray-600 dark:text-muted-foreground hover:text-gray-900 dark:hover:text-foreground transition-colors duration-200"
                   >
                     {link.label}
                   </button>
@@ -68,23 +68,23 @@ export default function Footer() {
           </div>
           
           <div>
-            <h4 className="font-semibold mb-4">Resources</h4>
+            <h4 className="font-semibold mb-4 text-gray-900 dark:text-foreground">Resources</h4>
             <ul className="space-y-2">
               {resources.map((resource) => (
                 <li key={resource.href}>
                   {resource.href.startsWith("#") && resource.href !== "#contact" ? (
-                    <a href={resource.href} className="text-muted-foreground hover:text-foreground transition-colors duration-200">
+                    <a href={resource.href} className="text-gray-600 dark:text-muted-foreground hover:text-gray-900 dark:hover:text-foreground transition-colors duration-200">
                       {resource.label}
                     </a>
                   ) : resource.href === "#contact" ? (
                     <button
                       onClick={() => handleNavClick(resource.href)}
-                      className="text-muted-foreground hover:text-foreground transition-colors duration-200"
+                      className="text-gray-600 dark:text-muted-foreground hover:text-gray-900 dark:hover:text-foreground transition-colors duration-200"
                     >
                       {resource.label}
                     </button>
                   ) : (
-                    <a href={resource.href} className="text-muted-foreground hover:text-foreground transition-colors duration-200">
+                    <a href={resource.href} className="text-gray-600 dark:text-muted-foreground hover:text-gray-900 dark:hover:text-foreground transition-colors duration-200">
                       {resource.label}
                     </a>
                   )}
@@ -94,7 +94,7 @@ export default function Footer() {
           </div>
         </div>
         
-        <div className="border-t border-border mt-8 pt-8 text-center text-muted-foreground">
+        <div className="border-t border-gray-200 dark:border-border mt-8 pt-8 text-center text-gray-600 dark:text-muted-foreground">
           <p>&copy; 2023 Alex Chen. All rights reserved. Built with modern web technologies.</p>
         </div>
       </div>
