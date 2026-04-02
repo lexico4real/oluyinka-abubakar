@@ -60,25 +60,25 @@ export default function Contact() {
     {
       icon: Mail,
       label: "Email",
-      value: "alex@example.com",
-      href: "mailto:alex@example.com"
+      value: "oluyinka.abubakar@mtn.com",
+      href: "mailto:oluyinka.abubakar@mtn.com"
     },
     {
       icon: Linkedin,
       label: "LinkedIn",
-      value: "linkedin.com/in/alexchen",
-      href: "#"
+      value: "linkedin.com/in/oluyinka-abubakar",
+      href: "https://linkedin.com/in/oluyinka-abubakar"
     },
     {
       icon: Github,
       label: "GitHub",
-      value: "github.com/alexchen",
-      href: "#"
+      value: "github.com/oluyinka-abubakar",
+      href: "https://github.com/oluyinka-abubakar"
     },
     {
       icon: MapPin,
       label: "Location",
-      value: "San Francisco, CA",
+      value: "Lagos, Nigeria",
       href: null
     }
   ];
