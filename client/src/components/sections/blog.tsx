@@ -31,7 +31,7 @@ export default function Blog() {
     );
   }
 
-  const published = posts?.filter(p => p.published) ?? [];
+  const published = (posts?.filter(p => p.published) ?? []).slice(0, 3);
 
   return (
     <section id="blog" className="py-20 bg-muted/50">
