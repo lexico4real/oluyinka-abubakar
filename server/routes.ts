@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactSchema, insertBlogPostSchema, insertCommentSchema } from "@shared/schema";
+import { sendContactNotification } from "./email";
 import { z } from "zod";
 
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin123";
@@ -28,6 +29,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validatedData = insertContactSchema.parse(req.body);
       await storage.createContact(validatedData);
+
+      // Fire email notification — non-blocking so DB save always succeeds first
+      sendContactNotification(validatedData).catch(err =>
+        console.error("[email] Failed to send notification:", err.message)
+      );
+
       res.json({ success: true, message: "Thank you for your message! I'll get back to you soon." });
     } catch (error) {
       if (error instanceof z.ZodError) {
