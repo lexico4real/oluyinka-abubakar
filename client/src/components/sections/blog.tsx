@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,7 @@ import { ArrowRight } from "lucide-react";
 import type { BlogPost } from "@shared/schema";
 
 export default function Blog() {
+  const [, navigate] = useLocation();
   const { data: posts, isLoading } = useQuery<BlogPost[]>({
     queryKey: ["/api/blog"],
   });
@@ -29,6 +31,8 @@ export default function Blog() {
     );
   }
 
+  const published = posts?.filter(p => p.published) ?? [];
+
   return (
     <section id="blog" className="py-20 bg-muted/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,8 +44,12 @@ export default function Blog() {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {posts?.map((post) => (
-            <Card key={post.id} className="card-hover overflow-hidden">
+          {published.map((post) => (
+            <Card
+              key={post.id}
+              className="card-hover overflow-hidden cursor-pointer"
+              onClick={() => navigate(`/blog/${post.id}`)}
+            >
               <img 
                 src={post.image} 
                 alt={post.title} 
@@ -54,7 +62,7 @@ export default function Blog() {
                   <span>{post.readTime}</span>
                 </div>
                 <h3 className="text-xl font-bold mb-3 hover:text-primary transition-colors duration-200">
-                  <a href="#">{post.title}</a>
+                  {post.title}
                 </h3>
                 <p className="text-muted-foreground mb-4">{post.excerpt}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
@@ -64,7 +72,11 @@ export default function Blog() {
                     </Badge>
                   ))}
                 </div>
-                <Button variant="ghost" className="p-0 h-auto font-medium text-primary hover:text-primary/80">
+                <Button
+                  variant="ghost"
+                  className="p-0 h-auto font-medium text-primary hover:text-primary/80"
+                  onClick={(e) => { e.stopPropagation(); navigate(`/blog/${post.id}`); }}
+                >
                   Read More <ArrowRight className="ml-1 h-4 w-4" />
                 </Button>
               </CardContent>
@@ -73,7 +85,7 @@ export default function Blog() {
         </div>
         
         <div className="text-center mt-12">
-          <Button size="lg" className="font-medium">
+          <Button size="lg" className="font-medium" onClick={() => navigate("/blog")}>
             View All Posts
           </Button>
         </div>

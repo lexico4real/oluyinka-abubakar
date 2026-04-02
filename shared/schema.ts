@@ -58,6 +58,30 @@ export const blogPostSchema = z.object({
   published: z.boolean().default(true),
 });
 
+export const insertBlogPostSchema = blogPostSchema.omit({ id: true, date: true, readTime: true }).extend({
+  tags: z.array(z.string()).default([]),
+  image: z.string().default(""),
+  published: z.boolean().default(false),
+});
+
+export const commentSchema = z.object({
+  id: z.string(),
+  postId: z.string(),
+  author: z.string(),
+  email: z.string().optional(),
+  content: z.string(),
+  date: z.string(),
+});
+
+export const insertCommentSchema = commentSchema.omit({ id: true, date: true });
+
+export const reactionSchema = z.object({
+  id: z.string(),
+  postId: z.string(),
+  emoji: z.string(),
+  count: z.number().default(0),
+});
+
 export const testimonialSchema = z.object({
   id: z.string(),
   name: z.string(),
@@ -71,4 +95,8 @@ export const testimonialSchema = z.object({
 export type Experience = z.infer<typeof experienceSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type BlogPost = z.infer<typeof blogPostSchema>;
+export type InsertBlogPost = z.infer<typeof insertBlogPostSchema>;
+export type Comment = z.infer<typeof commentSchema>;
+export type InsertComment = z.infer<typeof insertCommentSchema>;
+export type Reaction = z.infer<typeof reactionSchema>;
 export type Testimonial = z.infer<typeof testimonialSchema>;

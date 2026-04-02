@@ -12,6 +12,8 @@ import Projects from "@/pages/projects";
 import Leadership from "@/pages/leadership";
 import Skills from "@/pages/skills";
 import Blog from "@/pages/blog";
+import BlogPost from "@/pages/blog-post";
+import Admin from "@/pages/admin";
 import Contact from "@/pages/contact";
 import NotFound from "@/pages/not-found";
 
@@ -25,6 +27,8 @@ function Router() {
       <Route path="/leadership" component={Leadership} />
       <Route path="/skills" component={Skills} />
       <Route path="/blog" component={Blog} />
+      <Route path="/blog/:id" component={BlogPost} />
+      <Route path="/admin" component={Admin} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>
