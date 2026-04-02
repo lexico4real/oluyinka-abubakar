@@ -15,7 +15,7 @@ export default function Hero() {
             <h1 className="text-4xl md:text-6xl font-bold mb-6">
               Oluyinka Abubakar
               <br />
-              <span className="gradient-text">System Architect</span>
+              <span className="gradient-text">Engineering Lead</span>
             </h1>
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
               17 years of engineering experience building scalable systems and leading high-performing teams.
@@ -57,16 +57,11 @@ export default function Hero() {
           </div>
 
           <div className="animate-bounce-in flex justify-center">
-            <div className="relative w-full max-w-md">
-              <video
-                src="/profile.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full rounded-2xl shadow-2xl object-cover aspect-square"
-              />
-            </div>
+            <img
+              src="/profile.png"
+              alt="Oluyinka Abubakar - Engineering Lead"
+              className="w-full max-w-md rounded-2xl shadow-2xl object-cover"
+            />
           </div>
         </div>
       </div>
