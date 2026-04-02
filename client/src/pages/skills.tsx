@@ -7,7 +7,7 @@ export default function SkillsPage() {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Technical Skills - Alex Chen | Lead Software Engineer</title>
+        <title>Technical Skills - Oluyinka Abubakar | Engineering Lead · MTN Nigeria</title>
         <meta name="description" content="Comprehensive overview of Alex Chen's technical expertise including JavaScript/TypeScript, Python, React, Node.js, AWS, Docker, and cloud infrastructure." />
         <meta property="og:title" content="Technical Skills - Alex Chen" />
         <meta property="og:description" content="Expert-level proficiency in modern web development technologies, cloud platforms, and infrastructure automation tools." />

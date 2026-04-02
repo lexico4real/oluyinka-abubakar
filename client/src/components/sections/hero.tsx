@@ -3,7 +3,6 @@ import { Github, Linkedin, Twitter, Mail, Download } from "lucide-react";
 
 export default function Hero() {
   const handleDownloadResume = () => {
-    // In a real implementation, this would trigger a resume download
     window.open("/resume.pdf", "_blank");
   };
 
@@ -12,25 +11,27 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="animate-slide-up">
+            <p className="text-primary font-medium mb-2 text-lg">Engineering Lead · MTN Nigeria</p>
             <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Lead Software Engineer &{" "}
+              Oluyinka Abubakar
+              <br />
               <span className="gradient-text">System Architect</span>
             </h1>
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-              Building scalable systems and leading high-performing teams. Passionate about innovative solutions, 
-              distributed architectures, and mentoring the next generation of engineers.
+              17 years of engineering experience building scalable systems and leading high-performing teams.
+              Passionate about innovative solutions, distributed architectures, and mentoring the next generation of engineers.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button 
-                size="lg" 
+              <Button
+                size="lg"
                 onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
                 className="font-medium"
               >
                 Let's Connect
               </Button>
-              <Button 
-                variant="outline" 
-                size="lg" 
+              <Button
+                variant="outline"
+                size="lg"
                 onClick={handleDownloadResume}
                 className="font-medium"
               >
@@ -38,7 +39,7 @@ export default function Hero() {
                 Download Resume
               </Button>
             </div>
-            
+
             <div className="flex items-center space-x-6 mt-8">
               <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
                 <Linkedin className="h-6 w-6" />
@@ -54,13 +55,18 @@ export default function Hero() {
               </Button>
             </div>
           </div>
-          
-          <div className="animate-bounce-in">
-            <img 
-              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600" 
-              alt="Alex Chen - Professional headshot" 
-              className="w-full max-w-md mx-auto rounded-2xl shadow-2xl" 
-            />
+
+          <div className="animate-bounce-in flex justify-center">
+            <div className="relative w-full max-w-md">
+              <video
+                src="/profile.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full rounded-2xl shadow-2xl object-cover aspect-square"
+              />
+            </div>
           </div>
         </div>
       </div>

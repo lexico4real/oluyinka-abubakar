@@ -31,9 +31,9 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <h3 className="text-xl font-bold gradient-text mb-4">Alex Chen</h3>
+            <h3 className="text-xl font-bold gradient-text mb-4">Oluyinka Abubakar</h3>
             <p className="text-gray-600 dark:text-muted-foreground mb-4">
-              Lead Software Engineer passionate about building scalable systems and leading high-performing teams.
+              Engineering Lead at MTN Nigeria with 17 years of experience building scalable systems and leading high-performing teams.
             </p>
             <div className="flex space-x-4">
               <Button variant="ghost" size="icon" className="text-gray-600 dark:text-muted-foreground hover:text-gray-900 dark:hover:text-foreground">
@@ -95,7 +95,7 @@ export default function Footer() {
         </div>
         
         <div className="border-t border-gray-200 dark:border-border mt-8 pt-8 text-center text-gray-600 dark:text-muted-foreground">
-          <p>&copy; 2023 Alex Chen. All rights reserved. Built with modern web technologies.</p>
+          <p>&copy; 2025 Oluyinka Abubakar. All rights reserved. Built with modern web technologies.</p>
         </div>
       </div>
     </footer>

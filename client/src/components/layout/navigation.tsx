@@ -39,7 +39,7 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-16">
           <div className="flex-shrink-0">
             <Link href="/">
-              <span className="text-xl font-bold gradient-text cursor-pointer">Alex Chen</span>
+              <span className="text-xl font-bold gradient-text cursor-pointer">Oluyinka Abubakar</span>
             </Link>
           </div>
           

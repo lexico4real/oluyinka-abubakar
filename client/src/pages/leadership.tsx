@@ -7,7 +7,7 @@ export default function LeadershipPage() {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Leadership & Innovation - Alex Chen | Lead Software Engineer</title>
+        <title>Leadership & Innovation - Oluyinka Abubakar | Engineering Lead · MTN Nigeria</title>
         <meta name="description" content="Learn about Alex Chen's leadership philosophy, team management approach, and innovation initiatives. Leading high-performing engineering teams with 95% performance rate." />
         <meta property="og:title" content="Leadership & Innovation - Alex Chen" />
         <meta property="og:description" content="Technical leadership focused on team development, system architecture, and driving innovation in engineering organizations." />

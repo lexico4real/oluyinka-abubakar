@@ -7,9 +7,9 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>About Me - Alex Chen | Lead Software Engineer</title>
+        <title>About Me - Oluyinka Abubakar | Engineering Lead · MTN Nigeria</title>
         <meta name="description" content="Learn about Alex Chen's engineering philosophy, core values, and 8+ years of experience building scalable systems and leading high-performing teams." />
-        <meta property="og:title" content="About Alex Chen - Lead Software Engineer" />
+        <meta property="og:title" content="About Alex Chen - Engineering Lead" />
         <meta property="og:description" content="Engineering philosophy focused on building distributed systems that scale and teams that thrive. AWS Certified Solutions Architect Professional." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="/about" />

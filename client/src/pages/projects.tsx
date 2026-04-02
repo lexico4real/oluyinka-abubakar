@@ -7,7 +7,7 @@ export default function ProjectsPage() {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Featured Projects - Alex Chen | Lead Software Engineer</title>
+        <title>Featured Projects - Oluyinka Abubakar | Engineering Lead · MTN Nigeria</title>
         <meta name="description" content="Discover Alex Chen's portfolio of innovative projects including e-commerce analytics platforms, distributed payment systems, and DevOps automation suites." />
         <meta property="og:title" content="Featured Projects - Alex Chen" />
         <meta property="og:description" content="Portfolio showcasing expertise in web applications, API development, infrastructure automation, and open-source contributions." />

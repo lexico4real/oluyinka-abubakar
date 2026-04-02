@@ -7,9 +7,9 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Contact - Alex Chen | Lead Software Engineer</title>
+        <title>Contact - Oluyinka Abubakar | Engineering Lead · MTN Nigeria</title>
         <meta name="description" content="Get in touch with Alex Chen for project collaboration, job opportunities, consulting inquiries, or speaking engagements. Based in San Francisco, CA." />
-        <meta property="og:title" content="Contact Alex Chen - Lead Software Engineer" />
+        <meta property="og:title" content="Contact Alex Chen - Engineering Lead" />
         <meta property="og:description" content="Ready to discuss your next project or explore opportunities? Connect with Alex Chen for technical leadership and software engineering expertise." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="/contact" />

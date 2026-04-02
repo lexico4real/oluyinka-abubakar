@@ -35,7 +35,7 @@ export default function BlogPage() {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Technical Blog - Alex Chen | Lead Software Engineer</title>
+        <title>Technical Blog - Oluyinka Abubakar | Engineering Lead · MTN Nigeria</title>
         <meta name="description" content="Read Alex Chen's insights on software engineering, leadership, microservices architecture, React performance, and team management best practices." />
         <meta property="og:title" content="Technical Blog - Alex Chen" />
         <meta property="og:description" content="Expert insights on building resilient microservices, leading high-performance teams, and React optimization techniques." />
