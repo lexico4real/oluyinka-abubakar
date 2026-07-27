@@ -1,85 +1,120 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Code, Users, Rocket, Award } from "lucide-react";
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Zap, Users, BarChart3, ShieldCheck, CheckCircle2, Code } from 'lucide-react';
 
 export default function About() {
   const achievements = [
-    { icon: Code, text: "17 years of software engineering experience" },
-    { icon: Users, text: "Led teams of 5-20 engineers across multiple projects" },
-    { icon: Rocket, text: "Delivered 30+ production systems serving millions of users" },
-    { icon: Award, text: "Engineering Lead at MTN Nigeria" },
+    { icon: Zap, text: 'Reduced system processing time by 60%' },
+    { icon: BarChart3, text: 'Improved user engagement by 35%' },
+    {
+      icon: ShieldCheck,
+      text: 'Built & scaled platforms for high-traffic telecom environments',
+    },
+    {
+      icon: Users,
+      text: 'Engineering Lead at MTN Nigeria driving end-to-end delivery',
+    },
   ];
 
-  const coreValues = [
-    "Simplicity over complexity",
-    "Team growth and mentorship",
-    "Continuous learning and innovation",
-    "User-centric system design",
+  const techStack = [
+    'Java (Spring Boot)',
+    'Node.js (NestJS)',
+    'React',
+    'Docker',
+    'Kubernetes',
+    'Kafka',
+    'Redis',
+    'Python',
+    'SQL-based systems',
+    'NoSQL databases',
+    'Cloud platforms (AWS/Azure)',
+    'Observability tools (Prometheus/Grafana)',
   ];
 
-  const interests = [
-    "Distributed Systems",
-    "Team Leadership",
-    "Telecommunications",
-    "Open Source",
-    "Mentoring",
-    "Architecture",
+  const focusAreas = [
+    'Scalable System Design',
+    'Platform Engineering',
+    'Distributed Systems',
+    'AI/Data-Driven Solutions',
+    'Clean Architecture',
+    'Mentorship & Leadership',
   ];
 
   return (
-    <section id="about" className="py-20 bg-card">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">About Me</h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Passionate about building systems that scale and teams that thrive
+    <section id='about' className='py-20 bg-card'>
+      <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+        <div className='text-center mb-16'>
+          <h2 className='text-3xl md:text-4xl font-bold mb-4'>About Me</h2>
+          <p className='text-xl text-muted-foreground max-w-3xl mx-auto'>
+            Building high-availability, large-scale systems where downtime is
+            not an option.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className='grid grid-cols-1 lg:grid-cols-2 gap-12 items-start'>
           <div>
-            <h3 className="text-2xl font-semibold mb-6 gradient-text">Engineering Philosophy</h3>
-            <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-              With over 17 years of experience in software engineering, I specialize in building distributed systems
-              that handle millions of users while maintaining simplicity and reliability. As Engineering Lead at MTN Nigeria,
-              I drive technical strategy across one of Africa's largest telecommunications networks.
+            <h3 className='text-2xl font-semibold mb-6 gradient-text'>
+              Engineering Leadership
+            </h3>
+            <p className='text-lg text-muted-foreground mb-6 leading-relaxed'>
+              At MTN Nigeria, I drive end-to-end delivery, from architecture to
+              production; focusing on scalability, performance, and long-term
+              maintainability. My work sits at the intersection of distributed
+              systems, real-time processing, and mission-critical
+              infrastructure.
             </p>
-            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              I believe in empowering teams through clear communication, knowledge sharing, and creating environments
-              where innovation flourishes. My technical focus spans cloud architecture, microservices, and performance optimization
-              at scale.
+            <p className='text-lg text-muted-foreground mb-8 leading-relaxed'>
+              Beyond systems, I build strong engineering teams, mentoring
+              developers, enforcing clean architecture, and creating
+              environments where ownership and accountability drive delivery.
             </p>
 
-            <div className="space-y-4">
+            <div className='space-y-4'>
               {achievements.map((achievement, index) => (
-                <div key={index} className="flex items-center">
-                  <achievement.icon className="text-primary mr-3 h-5 w-5 shrink-0" />
-                  <span>{achievement.text}</span>
+                <div key={index} className='flex items-center'>
+                  <achievement.icon className='text-primary mr-3 h-5 w-5 shrink-0' />
+                  <span className='text-foreground font-medium'>
+                    {achievement.text}
+                  </span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="space-y-6">
+          <div className='space-y-6'>
             <Card>
-              <CardContent className="p-6">
-                <h4 className="font-semibold text-lg mb-3">Core Values</h4>
-                <ul className="space-y-2 text-muted-foreground">
-                  {coreValues.map((value, index) => (
-                    <li key={index}>• {value}</li>
+              <CardContent className='p-6'>
+                <h4 className='font-semibold text-lg mb-4 flex items-center gap-2'>
+                  <Code className='h-5 w-5 text-primary' /> Core Stack
+                </h4>
+                <div className='flex flex-wrap gap-2'>
+                  {techStack.map((tech, index) => (
+                    <Badge
+                      key={index}
+                      variant='outline'
+                      className='border-primary/20 text-foreground'
+                    >
+                      {tech}
+                    </Badge>
                   ))}
-                </ul>
+                </div>
               </CardContent>
             </Card>
 
             <Card>
-              <CardContent className="p-6">
-                <h4 className="font-semibold text-lg mb-3">Interests</h4>
-                <div className="flex flex-wrap gap-2">
-                  {interests.map((interest, index) => (
-                    <Badge key={index} variant="secondary" className="bg-primary/10 text-primary">
-                      {interest}
-                    </Badge>
+              <CardContent className='p-6'>
+                <h4 className='font-semibold text-lg mb-4'>
+                  Focus & Interests
+                </h4>
+                <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
+                  {focusAreas.map((area, index) => (
+                    <div
+                      key={index}
+                      className='flex items-center gap-2 text-sm text-muted-foreground'
+                    >
+                      <CheckCircle2 className='h-4 w-4 text-primary/60' />
+                      {area}
+                    </div>
                   ))}
                 </div>
               </CardContent>

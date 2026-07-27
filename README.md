@@ -1,4 +1,4 @@
-# Alex Chen - Portfolio Website
+# Oluyinka Abubakar - Portfolio Website
 
 A modern, responsive portfolio website for a Lead Software Engineer, showcasing technical expertise, leadership experience, and professional achievements.
 
@@ -15,6 +15,7 @@ A modern, responsive portfolio website for a Lead Software Engineer, showcasing 
 ## Tech Stack
 
 ### Frontend
+
 - **React 18** with TypeScript
 - **Tailwind CSS** for styling
 - **Shadcn/ui** component library
@@ -24,12 +25,14 @@ A modern, responsive portfolio website for a Lead Software Engineer, showcasing 
 - **React Helmet Async** for SEO
 
 ### Backend
+
 - **Express.js** with TypeScript
 - **Drizzle ORM** for database operations
 - **PostgreSQL** for data persistence
 - **Zod** for validation
 
 ### Development
+
 - **Vite** for build tooling
 - **ESLint** and **Prettier** for code quality
 - **TypeScript** for type safety
@@ -37,30 +40,35 @@ A modern, responsive portfolio website for a Lead Software Engineer, showcasing 
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+ 
+
+- Node.js 18+
 - npm or yarn
 - PostgreSQL (optional, uses in-memory storage by default)
 
 ### Installation
 
 1. Clone the repository:
+
 ```bash
 git clone <repository-url>
 cd portfolio-website
 ```
 
 2. Install dependencies:
+
 ```bash
 npm install
 ```
 
 3. Set up environment variables:
+
 ```bash
 cp .env.example .env
 # Edit .env with your configuration
 ```
 
 4. Start the development server:
+
 ```bash
 npm run dev
 ```
@@ -89,11 +97,13 @@ The application will be available at `http://localhost:5000`
 ### Deploy to Vercel
 
 1. Install Vercel CLI:
+
 ```bash
 npm i -g vercel
 ```
 
 2. Deploy:
+
 ```bash
 vercel
 ```

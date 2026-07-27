@@ -17,7 +17,7 @@ const filterOptions = [
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("all");
-  
+
   const { data: projects, isLoading } = useQuery<Project[]>({
     queryKey: ["/api/projects"],
   });
@@ -53,7 +53,7 @@ export default function Projects() {
             A showcase of innovative solutions and technical achievements
           </p>
         </div>
-        
+
         {/* Project Filter */}
         <div className="flex flex-wrap justify-center gap-4 mb-12">
           {filterOptions.map((option) => (
@@ -67,15 +67,15 @@ export default function Projects() {
             </Button>
           ))}
         </div>
-        
+
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProjects?.map((project) => (
             <Card key={project.id} className="card-hover overflow-hidden">
-              <img 
-                src={project.image} 
-                alt={project.title} 
-                className="w-full h-48 object-cover" 
+              <img
+                src={project.image}
+                alt={project.title}
+                className="w-full h-48 object-cover"
               />
               <CardContent className="p-6">
                 <h3 className="text-xl font-bold mb-3">{project.title}</h3>

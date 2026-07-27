@@ -1,25 +1,96 @@
-import { useQuery } from "@tanstack/react-query";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
-import type { Experience } from "@shared/schema";
+import { useQuery } from '@tanstack/react-query';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Briefcase, Calendar, MapPin } from 'lucide-react';
+
+// The experience data structured based on your CV [cite: 1, 51]
+const experienceData = [
+  {
+    id: 1,
+    title: 'Engineering Lead',
+    company: 'MTN Nigeria',
+    location: 'Lagos, Nigeria',
+    period: 'JUL 2022 - PRESENT',
+    description:
+      'Leading the design and delivery of mission-critical telecom and fintech platforms used by thousands of agents and customers[cite: 53, 54, 55].',
+    achievements: [
+      'Architected and scaled systems supporting 40,000+ concurrent users with high availability and low latency[cite: 59].',
+      'Improved operational efficiency by 60% through delivery of platform features like role audit systems[cite: 61].',
+      'Implemented event-driven architectures (Kafka/RabbitMQ) to decouple services and improve system resilience[cite: 56].',
+      'Introduced AI-driven capabilities via Amazon Rekognition to improve automation efficiency[cite: 62].',
+      'Mentored engineers and drove improvements in code quality and engineering practices[cite: 63].',
+    ],
+    technologies: [
+      'Java (Spring Boot)',
+      'Node.js (NestJS)',
+      'Kafka',
+      'RabbitMQ',
+      'Kubernetes',
+      'Amazon Rekognition',
+      'Redis',
+    ],
+  },
+  {
+    id: 2,
+    title: 'Senior Software Engineer',
+    company: 'Fidelity Bank PLC',
+    location: 'Lagos, Nigeria',
+    period: 'MAY 2021 - JUL 2022',
+    description:
+      'Built and scaled fintech applications focused on onboarding, engagement, and retention[cite: 67, 68, 69].',
+    achievements: [
+      'Increased platform engagement by developing robust backend systems in Java, Node.js, and Python[cite: 71, 72].',
+      'Improved customer retention through performance optimization and enhanced user experience[cite: 70].',
+      'Delivered multiple high-impact product features using data-driven insights[cite: 71].',
+    ],
+    technologies: [
+      'Java',
+      'Node.js',
+      'Python',
+      'Data-Driven Insights',
+      'Performance Optimization',
+    ],
+  },
+  {
+    id: 3,
+    title: 'Software Development Mentor',
+    company: 'Aptech Computer Education',
+    location: 'Lagos, Nigeria',
+    period: 'JAN 2019 - APR 2021',
+    description:
+      'Mentored a large cohort of developers transitioning into industry roles[cite: 74, 75, 76].',
+    achievements: [
+      'Designed hands-on training programs focused on real-world application development and system design[cite: 77].',
+      'Successfully guided 1,000+ students through technical curricula[cite: 76].',
+    ],
+    technologies: [
+      'System Design',
+      'Mentorship',
+      'Training Programs',
+      'Software Engineering Principles',
+    ],
+  },
+];
 
 export default function Experience() {
-  const { data: experiences, isLoading } = useQuery<Experience[]>({
-    queryKey: ["/api/experiences"],
+  // Assuming the query fetches the structured data above
+  const { data: experiences, isLoading } = useQuery({
+    queryKey: ['/api/experiences'],
+    initialData: experienceData, // Temporarily using local data for immediate update
   });
 
   if (isLoading) {
     return (
-      <section id="experience" className="py-20 bg-muted/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <Skeleton className="h-10 w-64 mx-auto mb-4" />
-            <Skeleton className="h-6 w-96 mx-auto" />
+      <section id='experience' className='py-20 bg-muted/50'>
+        <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+          <div className='text-center mb-16'>
+            <Skeleton className='h-10 w-64 mx-auto mb-4' />
+            <Skeleton className='h-6 w-96 mx-auto' />
           </div>
-          <div className="space-y-8">
+          <div className='space-y-8'>
             {[1, 2, 3].map((i) => (
-              <Skeleton key={i} className="h-64 w-full" />
+              <Skeleton key={i} className='h-64 w-full rounded-xl' />
             ))}
           </div>
         </div>
@@ -28,50 +99,83 @@ export default function Experience() {
   }
 
   return (
-    <section id="experience" className="py-20 bg-muted/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Professional Experience</h2>
-          <p className="text-xl text-muted-foreground">
-            A journey through technical leadership and system innovation
+    <section id='experience' className='py-20 bg-muted/30'>
+      <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+        <div className='text-center mb-16'>
+          <h2 className='text-3xl md:text-4xl font-bold mb-4'>
+            Professional Experience (Last 3)
+          </h2>
+          <p className='text-xl text-muted-foreground max-w-2xl mx-auto'>
+            A track record of driving technical strategy and scaling
+            mission-critical platforms.
           </p>
         </div>
-        
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-primary hidden md:block"></div>
-          
-          {experiences?.map((experience, index) => (
-            <div key={experience.id} className="relative md:pl-20 pb-12">
-              <div className="absolute left-6 w-4 h-4 bg-primary rounded-full hidden md:block"></div>
-              <Card className="card-hover">
-                <CardContent className="p-8">
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
-                    <div>
-                      <h3 className="text-xl font-bold text-primary">{experience.title}</h3>
-                      <p className="text-lg font-medium">{experience.company}</p>
+
+        <div className='space-y-8 relative'>
+          {experiences?.map((experience) => (
+            <Card
+              key={experience.id}
+              className='border-none shadow-sm bg-card hover:shadow-md transition-shadow duration-300'
+            >
+              <CardContent className='p-8'>
+                <div className='flex flex-col lg:flex-row lg:justify-between mb-6'>
+                  <div className='space-y-2'>
+                    <div className='flex items-center gap-2 text-primary'>
+                      <Briefcase className='h-5 w-5' />
+                      <h3 className='text-2xl font-bold'>{experience.title}</h3>
                     </div>
-                    <span className="text-muted-foreground mt-2 md:mt-0">{experience.period}</span>
+                    <p className='text-xl font-semibold text-foreground/80'>
+                      {experience.company}
+                    </p>
+                    <div className='flex flex-wrap gap-4 text-sm text-muted-foreground pt-1'>
+                      <span className='flex items-center gap-1'>
+                        <Calendar className='h-4 w-4' /> {experience.period}
+                      </span>
+                      <span className='flex items-center gap-1'>
+                        <MapPin className='h-4 w-4' /> {experience.location}
+                      </span>
+                    </div>
                   </div>
-                  <p className="text-muted-foreground mb-4">{experience.description}</p>
-                  <div className="mb-4">
-                    <h4 className="font-semibold mb-2">Key Achievements:</h4>
-                    <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                      {experience.achievements.map((achievement, achievementIndex) => (
-                        <li key={achievementIndex}>{achievement}</li>
+                </div>
+
+                <p className='text-lg leading-relaxed text-muted-foreground mb-6'>
+                  {experience.description}
+                </p>
+
+                <div className='grid md:grid-cols-1 gap-6 mb-8'>
+                  <div>
+                    <h4 className='font-bold text-foreground mb-3 uppercase tracking-wider text-xs'>
+                      Core Impact & Achievements
+                    </h4>
+                    <ul className='space-y-3'>
+                      {experience.achievements.map((achievement, idx) => (
+                        <li
+                          key={idx}
+                          className='flex items-start gap-3 text-muted-foreground'
+                        >
+                          <div className='mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0' />
+                          <span>{achievement}</span>
+                        </li>
                       ))}
                     </ul>
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                </div>
+
+                <div className='pt-4 border-t border-muted'>
+                  <div className='flex flex-wrap gap-2'>
                     {experience.technologies.map((tech, techIndex) => (
-                      <Badge key={techIndex} variant="secondary">
+                      <Badge
+                        key={techIndex}
+                        variant='secondary'
+                        className='px-3 py-1 bg-primary/5 text-primary border-primary/10 hover:bg-primary/10 transition-colors'
+                      >
                         {tech}
                       </Badge>
                     ))}
                   </div>
-                </CardContent>
-              </Card>
-            </div>
+                </div>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </div>

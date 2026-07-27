@@ -30,7 +30,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const validatedData = insertContactSchema.parse(req.body);
       await storage.createContact(validatedData);
 
-      // Fire email notification — non-blocking so DB save always succeeds first
       sendContactNotification(validatedData).catch(err =>
         console.error("[email] Failed to send notification:", err.message)
       );
@@ -174,6 +173,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(await storage.getTestimonials());
     } catch {
       res.status(500).json({ message: "Failed to fetch testimonials" });
+    }
+  });
+
+  app.get("/api/skills", async (_req, res) => {
+    try {
+      res.json(await storage.getSkills());
+    } catch {
+      res.status(500).json({ message: "Failed to fetch skills" });
+    }
+  });
+
+  app.get("/api/resume", async (_req, res) => {
+    try {
+      const resume = await storage.getResume();
+      res.json(resume);
+    } catch {
+      res.status(500).json({ message: "Failed to fetch resume" });
     }
   });
 

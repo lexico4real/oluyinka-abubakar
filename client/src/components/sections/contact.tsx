@@ -60,8 +60,8 @@ export default function Contact() {
     {
       icon: Mail,
       label: "Email",
-      value: "oluyinka.abubakar@mtn.com",
-      href: "mailto:oluyinka.abubakar@mtn.com"
+      value: "ahmedabubakar4real88@gmail.com",
+      href: "mailto:ahmedabubakar4real88@gmail.com"
     },
     {
       icon: Linkedin,
@@ -72,8 +72,8 @@ export default function Contact() {
     {
       icon: Github,
       label: "GitHub",
-      value: "github.com/oluyinka-abubakar",
-      href: "https://github.com/oluyinka-abubakar"
+      value: "github.com/lexico4real",
+      href: "https://github.com/lexico4real"
     },
     {
       icon: MapPin,
@@ -92,7 +92,7 @@ export default function Contact() {
             Ready to discuss your next project or explore opportunities?
           </p>
         </div>
-        
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div>
             <h3 className="text-2xl font-bold mb-6">Get in Touch</h3>
@@ -100,7 +100,7 @@ export default function Contact() {
               I'm always interested in discussing new opportunities, innovative projects, 
               or simply connecting with fellow engineers and tech leaders.
             </p>
-            
+
             <div className="space-y-6">
               {contactInfo.map((item, index) => (
                 <div key={index} className="flex items-center">
@@ -110,8 +110,9 @@ export default function Contact() {
                   <div>
                     <p className="font-medium">{item.label}</p>
                     {item.href ? (
-                      <a 
-                        href={item.href} 
+                      <a
+                        href={item.href}
+                        target="_blank"
                         className="text-muted-foreground hover:text-primary transition-colors duration-200"
                       >
                         {item.value}
@@ -124,7 +125,7 @@ export default function Contact() {
               ))}
             </div>
           </div>
-          
+
           <Card>
             <CardContent className="p-6">
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -138,7 +139,7 @@ export default function Contact() {
                     required
                   />
                 </div>
-                
+
                 <div>
                   <Label htmlFor="email">Email Address</Label>
                   <Input
@@ -150,7 +151,7 @@ export default function Contact() {
                     required
                   />
                 </div>
-                
+
                 <div>
                   <Label htmlFor="subject">Subject</Label>
                   <Select value={formData.subject} onValueChange={(value) => setFormData({ ...formData, subject: value })}>
@@ -166,7 +167,7 @@ export default function Contact() {
                     </SelectContent>
                   </Select>
                 </div>
-                
+
                 <div>
                   <Label htmlFor="message">Message</Label>
                   <Textarea
@@ -178,10 +179,10 @@ export default function Contact() {
                     required
                   />
                 </div>
-                
-                <Button 
-                  type="submit" 
-                  className="w-full" 
+
+                <Button
+                  type="submit"
+                  className="w-full"
                   disabled={contactMutation.isPending}
                 >
                   {contactMutation.isPending ? "Sending..." : "Send Message"}
