@@ -7,10 +7,10 @@ export default function Leadership() {
       icon: Users,
       title: 'Engineering Leadership',
       description:
-        'Directing cross-functional teams to deliver secure, high-availability fintech and telecom platforms at scale[cite: 9, 10].',
+        'Directing cross-functional teams to deliver secure, high-availability fintech and telecom platforms at scale.',
       metrics: [
         { label: 'Team Size', value: '5-20 Engineers' },
-        { label: 'Concurrent Users', value: '40,000+ ' },
+        { label: 'Concurrent Users', value: '70,000+ ' },
         { label: 'Operational Efficiency', value: '+60% ' },
       ],
     },
@@ -18,7 +18,7 @@ export default function Leadership() {
       icon: Server,
       title: 'Technical Architecture',
       description:
-        'Specializing in distributed systems and event-driven architectures (Kafka/RabbitMQ) for mission-critical resilience[cite: 9, 56].',
+        'Specializing in distributed systems and event-driven architectures (Kafka/RabbitMQ) for mission-critical resilience.',
       metrics: [
         { label: 'API Response', value: '< 1.5s (95%)' },
         { label: 'System Uptime', value: 'High Availability ' },
@@ -31,7 +31,7 @@ export default function Leadership() {
       description:
         'Dedicated mentor who has guided a large cohort of developers into successful industry roles.',
       metrics: [
-        { label: 'Students Mentored', value: '1,000+ ' },
+        { label: 'Students Mentored', value: '1,500+ ' },
         { label: 'Program Design', value: 'Hands-on' },
         { label: 'Community Impact', value: 'High' },
       ],
@@ -68,7 +68,7 @@ export default function Leadership() {
           </h2>
           <p className='text-xl text-muted-foreground max-w-2xl mx-auto'>
             Combining deep technical expertise with strategic leadership to
-            scale systems and empower people[cite: 10].
+            scale systems and empower people.
           </p>
         </div>
 

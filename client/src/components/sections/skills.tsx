@@ -13,16 +13,22 @@ import {
   SiReact,
   SiMysql,
   SiMongodb,
+  SiOpenai,
+  SiTensorflow,
+  SiPytorch,
+  SiApacheairflow,
+  SiGithubactions,
+  SiTerraform,
 } from 'react-icons/si';
 import { FaJava } from 'react-icons/fa';
 
 export default function Skills() {
   const programmingSkills = [
-    { name: 'Java (Spring Boot / JSF)', level: 98, experience: 'Expert' }, // [cite: 1, 28, 85]
-    { name: 'Node.js (NestJS / Express)', level: 95, experience: 'Expert' }, //
-    { name: 'TypeScript / JavaScript', level: 92, experience: 'Expert' }, // [cite: 32, 83]
-    { name: 'Python (FastAPI / Django)', level: 85, experience: 'Advanced' }, // [cite: 28, 97]
-    { name: 'React / Next.js', level: 80, experience: 'Advanced' }, // [cite: 32, 101]
+    { name: 'Java (Spring Boot / JSF)', level: 98, experience: 'Expert' },
+    { name: 'Node.js (NestJS / Express)', level: 95, experience: 'Expert' },
+    { name: 'TypeScript / JavaScript', level: 92, experience: 'Expert' },
+    { name: 'Python (FastAPI / Django)', level: 85, experience: 'Advanced' },
+    { name: 'React / Next.js', level: 80, experience: 'Advanced' },
   ];
 
   const infrastructureSkills = [
@@ -30,39 +36,73 @@ export default function Skills() {
       name: 'Microservices & Distributed Systems',
       level: 96,
       experience: 'Expert',
-    }, // [cite: 9, 29]
+    },
     {
       name: 'Event-Driven Architecture (Kafka/RabbitMQ)',
       level: 94,
       experience: 'Expert',
-    }, // [cite: 30, 45, 56]
+    },
     {
       name: 'Cloud & DevOps (AWS / Azure / K8s)',
       level: 90,
       experience: 'Expert',
-    }, // [cite: 46, 50]
-    { name: 'Database Design (SQL & NoSQL)', level: 88, experience: 'Expert' }, // [cite: 44]
+    },
+    { name: 'Database Design (SQL & NoSQL)', level: 88, experience: 'Expert' },
     {
       name: 'Observability (Prometheus / Grafana)',
       level: 85,
       experience: 'Advanced',
-    }, // [cite: 50, 98]
+    },
+  ];
+
+  const aiSkills = [
+    {
+      name: 'Machine Learning & Deep Learning',
+      level: 88,
+      experience: 'Advanced',
+    },
+    {
+      name: 'LLMs & Prompt Engineering (OpenAI / GPT)',
+      level: 86,
+      experience: 'Advanced',
+    },
+    {
+      name: 'MLOps & Automation (Airflow / MLflow)',
+      level: 80,
+      experience: 'Advanced',
+    },
+    {
+      name: 'AI-driven Computer Vision & NLP',
+      level: 82,
+      experience: 'Advanced',
+    },
+    {
+      name: 'Infrastructure Automation (Terraform / GitHub Actions)',
+      level: 90,
+      experience: 'Expert',
+    },
   ];
 
   const techStack = [
-    { name: 'Java', icon: FaJava, color: 'text-red-600' }, // [cite: 28]
-    { name: 'Spring Boot', icon: SiSpringboot, color: 'text-green-600' }, // [cite: 28]
-    { name: 'NestJS', icon: SiNodedotjs, color: 'text-red-500' }, // [cite: 28]
-    { name: 'Kafka', icon: SiApachekafka, color: 'text-white' }, // [cite: 45, 56]
-    { name: 'Redis', icon: SiRedis, color: 'text-red-500' }, // [cite: 44, 98]
-    { name: 'Docker', icon: SiDocker, color: 'text-blue-500' }, // [cite: 46]
-    { name: 'Kubernetes', icon: SiKubernetes, color: 'text-blue-500' }, // [cite: 46]
-    { name: 'PostgreSQL', icon: SiPostgresql, color: 'text-blue-400' }, // [cite: 44, 98]
-    { name: 'MySQL', icon: SiMysql, color: 'text-blue-400' }, // [cite: 44, 98]
-    { name: 'MongoDB', icon: SiMongodb, color: 'text-green-500' }, // [cite: 44, 98]
-    { name: 'TypeScript', icon: SiTypescript, color: 'text-blue-600' }, // [cite: 28]
-    { name: 'Python', icon: SiPython, color: 'text-yellow-500' }, // [cite: 28]
-    { name: 'React', icon: SiReact, color: 'text-blue-500' }, // [cite: 32, 101]
+    { name: 'Java', icon: FaJava, color: 'text-red-600' },
+    { name: 'Spring Boot', icon: SiSpringboot, color: 'text-green-600' },
+    { name: 'NestJS', icon: SiNodedotjs, color: 'text-red-500' },
+    { name: 'Kafka', icon: SiApachekafka, color: 'text-white' },
+    { name: 'Redis', icon: SiRedis, color: 'text-red-500' },
+    { name: 'Docker', icon: SiDocker, color: 'text-blue-500' },
+    { name: 'Kubernetes', icon: SiKubernetes, color: 'text-blue-500' },
+    { name: 'PostgreSQL', icon: SiPostgresql, color: 'text-blue-400' },
+    { name: 'MySQL', icon: SiMysql, color: 'text-blue-400' },
+    { name: 'MongoDB', icon: SiMongodb, color: 'text-green-500' },
+    { name: 'TypeScript', icon: SiTypescript, color: 'text-blue-600' },
+    { name: 'Python', icon: SiPython, color: 'text-yellow-500' },
+    { name: 'React', icon: SiReact, color: 'text-blue-500' },
+    { name: 'OpenAI / GPT', icon: SiOpenai, color: 'text-sky-500' },
+    { name: 'TensorFlow', icon: SiTensorflow, color: 'text-orange-500' },
+    { name: 'PyTorch', icon: SiPytorch, color: 'text-red-500' },
+    { name: 'Airflow', icon: SiApacheairflow, color: 'text-sky-600' },
+    { name: 'GitHub Actions', icon: SiGithubactions, color: 'text-gray-600' },
+    { name: 'Terraform', icon: SiTerraform, color: 'text-green-600' },
   ];
 
   return (
@@ -74,7 +114,7 @@ export default function Skills() {
           </h2>
           <p className='text-xl text-muted-foreground'>
             Specializing in high-availability distributed systems and
-            mission-critical infrastructure. [cite: 9, 55]
+            mission-critical infrastructure.
           </p>
         </div>
 
@@ -104,6 +144,25 @@ export default function Skills() {
             </h3>
             <div className='space-y-6'>
               {infrastructureSkills.map((skill, index) => (
+                <div key={index}>
+                  <div className='flex justify-between mb-2'>
+                    <span className='font-medium'>{skill.name}</span>
+                    <span className='text-muted-foreground text-sm'>
+                      {skill.experience}
+                    </span>
+                  </div>
+                  <Progress value={skill.level} className='h-2 bg-primary/10' />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className='text-2xl font-bold mb-8 text-primary'>
+              AI & Automation
+            </h3>
+            <div className='space-y-6'>
+              {aiSkills.map((skill, index) => (
                 <div key={index}>
                   <div className='flex justify-between mb-2'>
                     <span className='font-medium'>{skill.name}</span>

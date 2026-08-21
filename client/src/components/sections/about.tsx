@@ -1,6 +1,14 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Zap, Users, BarChart3, ShieldCheck, CheckCircle2, Code } from 'lucide-react';
+import {
+  Zap,
+  Users,
+  BarChart3,
+  ShieldCheck,
+  CheckCircle2,
+  Code,
+} from 'lucide-react';
+import { SiApachekafka } from 'react-icons/si';
 
 export default function About() {
   const achievements = [
@@ -29,14 +37,23 @@ export default function About() {
     'NoSQL databases',
     'Cloud platforms (AWS/Azure)',
     'Observability tools (Prometheus/Grafana)',
+    'OpenAI / GPT (LLMs)',
+    'LangChain & LLM orchestration',
+    'TensorFlow / PyTorch (ML)',
+    'MLOps & Automation (Airflow / MLflow)',
+    'OCR / Document Automation',
+    'Terraform / Infrastructure as Code',
+    'GitHub Actions (CI/CD)',
   ];
 
   const focusAreas = [
     'Scalable System Design',
     'Platform Engineering',
+    'Software Engineering',
     'Distributed Systems',
     'AI/Data-Driven Solutions',
     'Clean Architecture',
+    'AI Engineering',
     'Mentorship & Leadership',
   ];
 
@@ -92,9 +109,16 @@ export default function About() {
                     <Badge
                       key={index}
                       variant='outline'
-                      className='border-primary/20 text-foreground'
+                      className='border-primary/20 text-foreground flex items-center gap-2'
                     >
-                      {tech}
+                      {tech === 'Kafka' ? (
+                        <>
+                          <SiApachekafka className='h-4 w-4 text-current' />
+                          <span>{tech}</span>
+                        </>
+                      ) : (
+                        tech
+                      )}
                     </Badge>
                   ))}
                 </div>

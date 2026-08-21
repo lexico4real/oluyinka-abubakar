@@ -1,12 +1,16 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertContactSchema, insertBlogPostSchema, insertCommentSchema } from "@shared/schema";
+import { insertContactSchema, insertBlogPostSchema } from "@shared/schema";
 import { sendContactNotification } from "./email";
 import { z } from "zod";
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin123";
-const ADMIN_TOKEN = "portfolio-admin-token-" + Buffer.from(ADMIN_PASSWORD).toString("base64");
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN;
+
+if (!ADMIN_PASSWORD || !ADMIN_TOKEN) {
+  throw new Error('ADMIN_PASSWORD and ADMIN_TOKEN must be configured');
+}
 
 function isAdmin(req: any): boolean {
   const auth = req.headers["x-admin-token"];
@@ -39,6 +43,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (error instanceof z.ZodError) {
         res.status(400).json({ success: false, message: "Invalid form data", errors: error.errors });
       } else {
+        console.error("[contact] Failed to process contact form:", error);
         res.status(500).json({ success: false, message: "Failed to send message. Please try again." });
       }
     }
@@ -119,52 +124,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ success: true });
     } catch {
       res.status(500).json({ message: "Failed to delete post" });
-    }
-  });
-
-  // Comments
-  app.get("/api/blog/:id/comments", async (req, res) => {
-    try {
-      res.json(await storage.getComments(req.params.id));
-    } catch {
-      res.status(500).json({ message: "Failed to fetch comments" });
-    }
-  });
-
-  app.post("/api/blog/:id/comments", async (req, res) => {
-    try {
-      const data = insertCommentSchema.parse({ ...req.body, postId: req.params.id });
-      const comment = await storage.createComment(data);
-      res.json(comment);
-    } catch (error) {
-      if (error instanceof z.ZodError) {
-        res.status(400).json({ message: "Invalid comment data", errors: error.errors });
-      } else {
-        res.status(500).json({ message: "Failed to post comment" });
-      }
-    }
-  });
-
-  // Reactions
-  app.get("/api/blog/:id/reactions", async (req, res) => {
-    try {
-      res.json(await storage.getReactions(req.params.id));
-    } catch {
-      res.status(500).json({ message: "Failed to fetch reactions" });
-    }
-  });
-
-  app.post("/api/blog/:id/reactions", async (req, res) => {
-    try {
-      const { emoji } = z.object({ emoji: z.string().min(1) }).parse(req.body);
-      const reaction = await storage.addReaction(req.params.id, emoji);
-      res.json(reaction);
-    } catch (error) {
-      if (error instanceof z.ZodError) {
-        res.status(400).json({ message: "Invalid reaction data" });
-      } else {
-        res.status(500).json({ message: "Failed to add reaction" });
-      }
     }
   });
 

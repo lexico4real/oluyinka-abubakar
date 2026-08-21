@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Briefcase, Calendar, MapPin } from 'lucide-react';
 
-// The experience data structured based on your CV [cite: 1, 51]
+// The experience data structured based on your CV
 const experienceData = [
   {
     id: 1,
@@ -13,13 +13,15 @@ const experienceData = [
     location: 'Lagos, Nigeria',
     period: 'JUL 2022 - PRESENT',
     description:
-      'Leading the design and delivery of mission-critical telecom and fintech platforms used by thousands of agents and customers[cite: 53, 54, 55].',
+      'Leading the design and delivery of mission-critical telecom and fintech platforms used by thousands of agents and customers.',
     achievements: [
-      'Architected and scaled systems supporting 40,000+ concurrent users with high availability and low latency[cite: 59].',
-      'Improved operational efficiency by 60% through delivery of platform features like role audit systems[cite: 61].',
-      'Implemented event-driven architectures (Kafka/RabbitMQ) to decouple services and improve system resilience[cite: 56].',
-      'Introduced AI-driven capabilities via Amazon Rekognition to improve automation efficiency[cite: 62].',
-      'Mentored engineers and drove improvements in code quality and engineering practices[cite: 63].',
+      'Architected and scaled systems supporting 70,000+ concurrent users with high availability and low latency.',
+      'Improved operational efficiency by 60% through delivery of platform features like role audit systems.',
+      'Implemented event-driven architectures (Kafka/RabbitMQ) to decouple services and improve system resilience.',
+      'Introduced AI-driven capabilities via Amazon Rekognition to improve automation efficiency.',
+      'Led development of LLM-based automation (OpenAI / GPT + LangChain) for customer support and internal workflows, reducing manual triage and accelerating resolution times.',
+      'Built ML pipelines and MLOps workflows (TensorFlow / PyTorch, Airflow) for anomaly detection and operational automation.',
+      'Mentored engineers and drove improvements in code quality and engineering practices.',
     ],
     technologies: [
       'Java (Spring Boot)',
@@ -28,6 +30,10 @@ const experienceData = [
       'RabbitMQ',
       'Kubernetes',
       'Amazon Rekognition',
+      'OpenAI (GPT)',
+      'LangChain',
+      'TensorFlow / PyTorch',
+      'Airflow',
       'Redis',
     ],
   },
@@ -38,11 +44,12 @@ const experienceData = [
     location: 'Lagos, Nigeria',
     period: 'MAY 2021 - JUL 2022',
     description:
-      'Built and scaled fintech applications focused on onboarding, engagement, and retention[cite: 67, 68, 69].',
+      'Built and scaled fintech applications focused on onboarding, engagement, and retention.',
     achievements: [
-      'Increased platform engagement by developing robust backend systems in Java, Node.js, and Python[cite: 71, 72].',
-      'Improved customer retention through performance optimization and enhanced user experience[cite: 70].',
-      'Delivered multiple high-impact product features using data-driven insights[cite: 71].',
+      'Increased platform engagement by developing robust backend systems in Java, Node.js, and Python.',
+      'Improved customer retention through performance optimization and enhanced user experience.',
+      'Delivered multiple high-impact product features using data-driven insights.',
+      'Implemented automation and ML-powered document processing for KYC/onboarding workflows, reducing manual review effort and improving throughput.',
     ],
     technologies: [
       'Java',
@@ -50,6 +57,9 @@ const experienceData = [
       'Python',
       'Data-Driven Insights',
       'Performance Optimization',
+      'Machine Learning',
+      'OCR / Document Automation',
+      'Data Pipelines',
     ],
   },
   {
@@ -59,16 +69,19 @@ const experienceData = [
     location: 'Lagos, Nigeria',
     period: 'JAN 2019 - APR 2021',
     description:
-      'Mentored a large cohort of developers transitioning into industry roles[cite: 74, 75, 76].',
+      'Mentored a large cohort of developers transitioning into industry roles.',
     achievements: [
-      'Designed hands-on training programs focused on real-world application development and system design[cite: 77].',
-      'Successfully guided 1,000+ students through technical curricula[cite: 76].',
+      'Designed hands-on training programs focused on real-world application development and system design.',
+      'Successfully guided 1,500+ students through technical curricula.',
+      'Delivered modules on machine learning fundamentals, AI ethics, and internet of things (IoT).',
     ],
     technologies: [
       'System Design',
       'Mentorship',
       'Training Programs',
       'Software Engineering Principles',
+      'Python',
+      'TensorFlow / PyTorch',
     ],
   },
 ];

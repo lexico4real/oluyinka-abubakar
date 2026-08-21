@@ -1,22 +1,16 @@
-import { eq, desc, and } from 'drizzle-orm';
+import { eq, desc } from 'drizzle-orm';
 import { db } from './db';
 import {
   contacts,
   blogPosts,
-  comments,
-  reactions,
   type Contact,
   type InsertContact,
   type BlogPost,
   type InsertBlogPost,
-  type Comment,
-  type InsertComment,
-  type Reaction,
   type Experience,
   type Project,
   type Testimonial,
 } from '@shared/schema';
-import { randomUUID } from 'crypto';
 
 export interface IStorage {
   createContact(contact: InsertContact): Promise<Contact>;
@@ -34,12 +28,6 @@ export interface IStorage {
     post: Partial<InsertBlogPost>,
   ): Promise<BlogPost | undefined>;
   deleteBlogPost(id: string): Promise<boolean>;
-
-  getComments(postId: string): Promise<Comment[]>;
-  createComment(comment: InsertComment): Promise<Comment>;
-
-  getReactions(postId: string): Promise<Reaction[]>;
-  addReaction(postId: string, emoji: string): Promise<Reaction>;
 }
 
 // Static portfolio data – no DB needed for these
@@ -98,7 +86,7 @@ const PROJECTS: Project[] = [
     description:
       'Real-time analytics dashboard for e-commerce businesses with advanced reporting, customer insights, and performance metrics. Handles 10M+ events daily.',
     category: 'web',
-    technologies: ['React', 'Node.js', 'PostgreSQL', 'AWS'],
+    technologies: ['React', 'Node.js', 'PostgreSQL', 'AWS', 'Redis', 'WooCommerce'],
     image:
       'https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400',
     demoUrl: '#',
@@ -111,7 +99,7 @@ const PROJECTS: Project[] = [
     description:
       'High-throughput payment processing architecture featuring real-time fraud detection and event-driven settlement using Kafka.',
     category: 'api',
-    technologies: ['Java', 'Kafka', 'Spring Boot', 'Kubernetes'],
+    technologies: ['Java', 'Kafka', 'Spring Boot', 'Kubernetes', 'Oracle', 'Redis'],
     image:
       'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400',
     featured: true,
@@ -122,7 +110,7 @@ const PROJECTS: Project[] = [
     description:
       'End-to-end logistics platform overseeing real-time vehicle tracking, fuel monitoring, and maintenance scheduling for large-scale enterprise fleets.',
     category: 'infrastructure',
-    technologies: ['NestJS', 'PostgreSQL', 'Redis', 'Docker'],
+    technologies: ['NestJS', 'PostgreSQL', 'Redis', 'Docker', 'Kubernetes', 'AWS'],
     image:
       'https://www.teslarati.com/wp-content/uploads/2024/07/standard-fleet-up-fit-1536x977.jpg',
     featured: true,
@@ -147,9 +135,8 @@ const PROJECTS: Project[] = [
       'Lead maintainer of an open-source tool suite that allows developers to seamlessly switch between multiple Git profiles, optimizing local workflow for contributors.',
     category: 'open-source',
     technologies: ['TypeScript', 'Node.js', 'VS Code API', 'CLI'],
-    image:
-      'https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400',
-    githubUrl: 'https://github.com/your-username/gitswitch', // Update with actual URL
+    image: './projects/gitswitch.png',
+    githubUrl: 'https://github.com/yinkly-lab/gitswitch',
     featured: true,
   },
   {
@@ -178,9 +165,8 @@ const PROJECTS: Project[] = [
     description:
       'A professional assessment tool designed to evaluate and track engineering talent across various technical domains and leadership levels.',
     category: 'web',
-    technologies: ['Java', 'Spring Boot', 'Oracle', 'Microservices'],
-    image:
-      'https://ap.infinikorn.com/assets/login-image-a20b5005d1f645b0c7e7a79f69295cdaef89f17991a4be00a19e6329480a5515.png',
+    technologies: ['Java', 'Spring Boot', 'Oracle', 'Microservices', 'MySQL', 'Redis', 'Kubernetes'],
+    image: './projects/competency-assessment-portal.png',
     featured: false,
   },
   {
@@ -189,10 +175,21 @@ const PROJECTS: Project[] = [
     description:
       'A sophisticated analytics engine and risk assessment tool for football fixtures, leveraging historical data for predictive insights.',
     category: 'api',
-    technologies: ['Python', 'Pandas', 'Excel/VBA', 'Next.js'],
+    technologies: ['Python', 'Pandas', 'Excel/VBA', 'Next.js', 'AI/ML', 'Data Analytics'],
     image:
       'https://play-lh.googleusercontent.com/BERSjBgc-q_A1Z9kJ2sqyzLrcbhGpVdb11IeR5hcpZ05ArA7-7Vf5NkOEyk-uuk9Ifb-DHY7KqhjIpRHXNHo61g=w480-h960-rw',
     featured: false,
+  },
+  {
+    id: '9',
+    title: 'Jovinka AI',
+    description:
+      'An AI-powered learning assistant that provides personalized guidance and resources for students and professionals, preparing them for exams, interviews, and skill development in various domains.',
+    category: 'web',
+    technologies: ['OpenAI GPT', 'LangChain', 'Next.js', 'TypeScript', 'NestJS', 'PostgreSQL'],
+    image: './projects/jovinka-ai.png',
+    githubUrl: 'https://github.com/lexico4real/jovinka-ai-fe',
+    featured: true,
   },
 ];
 
@@ -204,8 +201,7 @@ const TESTIMONIALS: Testimonial[] = [
     company: 'OSCE Guide',
     quote:
       "Yinka is one of the most talented engineers I've worked with. His ability to architect complex systems while keeping the team motivated is exceptional.",
-    image:
-      'https://media.licdn.com/dms/image/v2/C4E03AQFlP4bLdJFwHA/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1648113656955?e=1776902400&v=beta&t=QKEYdIdFgASf_0cLW-dSWnmIn7gNh8nB323jUoixYZM',
+    image: '/testimonials/kenny.jpeg',
     rating: 5,
   },
   {
@@ -215,8 +211,7 @@ const TESTIMONIALS: Testimonial[] = [
     company: 'Eastern Illiois University',
     quote:
       "Working under Oluyinka's leadership transformed my career. His mentorship helped me grow from a junior to senior engineer in just two years.",
-    image:
-      'https://media.licdn.com/dms/image/v2/D4D03AQG3iujnNCLvuA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1676046521422?e=1776902400&v=beta&t=ipY76IkpA_e6tL4mbTxJFCAT_qyQ7gkTfJJGEIkDN0g',
+    image: '/testimonials/taiwo.jpeg',
     rating: 5,
   },
   {
@@ -226,8 +221,7 @@ const TESTIMONIALS: Testimonial[] = [
     company: 'Nigeria Breweries Plc',
     quote:
       'I worked with Oluyinka for a year and 6 months. I find him friendly, smart working and discipline in carrying out his duties...',
-    image:
-      'https://media.licdn.com/dms/image/v2/D4E03AQHtXrd7PVxNlw/profile-displayphoto-scale_200_200/B4EZy9SPQ2GYAc-/0/1772702204524?e=1776902400&v=beta&t=vPZ8fb263rm6ucx1Bmei50JYCkUgsWRJa_kvJ2T3NkM',
+    image: '/testimonials/promise.jpeg',
     rating: 5,
   },
 ];
@@ -341,55 +335,8 @@ class DatabaseStorage implements IStorage {
     return result.length > 0;
   }
 
-  async getComments(postId: string): Promise<Comment[]> {
-    return db
-      .select()
-      .from(comments)
-      .where(eq(comments.postId, postId))
-      .orderBy(desc(comments.createdAt));
-  }
-
-  async createComment(insertComment: InsertComment): Promise<Comment> {
-    const date = new Date().toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    });
-    const [comment] = await db
-      .insert(comments)
-      .values({ ...insertComment, date })
-      .returning();
-    return comment;
-  }
-
-  async getReactions(postId: string): Promise<Reaction[]> {
-    return db.select().from(reactions).where(eq(reactions.postId, postId));
-  }
-
-  async addReaction(postId: string, emoji: string): Promise<Reaction> {
-    const [existing] = await db
-      .select()
-      .from(reactions)
-      .where(and(eq(reactions.postId, postId), eq(reactions.emoji, emoji)));
-
-    if (existing) {
-      const [updated] = await db
-        .update(reactions)
-        .set({ count: existing.count + 1 })
-        .where(eq(reactions.id, existing.id))
-        .returning();
-      return updated;
-    }
-
-    const [created] = await db
-      .insert(reactions)
-      .values({ id: randomUUID(), postId, emoji, count: 1 })
-      .returning();
-    return created;
-  }
-
   async getResume(): Promise<string> {
-    return 'http://localhost:3000/oluyinka-abubakar-resume.pdf';
+    return '/oluyinka-abubakar-resume.pdf';
   }
 
   async getSkills(): Promise<string[]> {
